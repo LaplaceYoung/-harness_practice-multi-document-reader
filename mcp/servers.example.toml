@@ -1,0 +1,22 @@
+﻿# MCP server template for this harness workspace
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["@playwright/mcp@latest"]
+startup_timeout_sec = 30
+
+[mcp_servers.gemini-review]
+command = "C:\\Users\\xiaoz\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+args = ["C:\\Users\\xiaoz\\.codex\\mcp-servers\\gemini-review\\server.py"]
+
+[mcp_servers.gemini-review.env]
+GEMINI_REVIEW_BACKEND = "api"
+GEMINI_BIN = "E:\\EnvConfig\\npm\\global\\gemini.cmd"
+
+[mcp_servers.filesystem-harness]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem", "F:\\harness_test"]
+startup_timeout_sec = 30
+
+[projects.'\\?\\F:\\harness_test']
+trust_level = "trusted"

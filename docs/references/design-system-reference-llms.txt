@@ -1,0 +1,3 @@
+﻿# Design System Reference (LLMs)
+
+Place concise, stable references here for agent consumption.

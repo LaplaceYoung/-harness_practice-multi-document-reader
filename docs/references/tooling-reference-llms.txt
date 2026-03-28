@@ -1,0 +1,3 @@
+﻿# Tooling Reference (LLMs)
+
+Document CLI/tool constraints and expected command patterns.

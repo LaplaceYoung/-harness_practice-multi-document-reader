@@ -1,0 +1,85 @@
+﻿# Project-level harness configuration template
+# This file is consumed by scripts/setup-harness.ps1 and is also human-readable.
+
+[project]
+name = "harness-test"
+root = "F:\\harness_test"
+
+[harness]
+mode = "long-running"
+coordination = "file-artifacts"
+default_execution = "planner-generator-evaluator"
+initializer_required = true
+
+[harness.context]
+default_strategy = "compaction"
+reset_on = [
+  "context_anxiety",
+  "premature_wrap_up",
+  "loss_of_coherence",
+  "artifact_required_handoff"
+]
+
+[harness.artifacts]
+contracts_dir = "F:\\harness_test\\docs\\contracts"
+handoff_dir = "F:\\harness_test\\docs\\artifacts"
+plans_dir = "F:\\harness_test\\docs\\exec-plans"
+feature_list_file = "F:\\harness_test\\docs\\contracts\\feature-list.json"
+progress_log_file = "F:\\harness_test\\docs\\artifacts\\progress-log.md"
+init_script = "F:\\harness_test\\scripts\\init.example.sh"
+
+[skills]
+required = [
+  "brainstorming",
+  "writing-plans",
+  "subagent-driven-development",
+  "systematic-debugging",
+  "verification-before-completion",
+  "requesting-code-review"
+]
+
+custom_skill_paths = [
+  "F:\\harness_test\\.codex\\skills\\harness-orchestrator\\SKILL.md",
+  "F:\\harness_test\\.codex\\skills\\harness-pr-review\\SKILL.md",
+  "F:\\harness_test\\.codex\\skills\\harness-garbage-collector\\SKILL.md"
+]
+
+[evaluator]
+independent = true
+uses_playwright = true
+contract_required = true
+
+[evaluator.criteria]
+product_depth = 7
+functionality = 8
+visual_design = 7
+code_quality = 7
+
+[planner]
+spec_granularity = "high-level"
+avoid_premature_low_level_lock_in = true
+expand_short_prompt = true
+
+[generator]
+builds_against_contract = true
+self_check_before_qa = true
+single_feature_per_session = true
+must_update_progress_log = true
+feature_list_status_only = true
+
+[mcp]
+required_servers = ["playwright", "gemini-review", "filesystem-harness"]
+
+[mcp.server.playwright]
+command = "npx"
+args = ["@playwright/mcp@latest"]
+startup_timeout_sec = 30
+
+[mcp.server.gemini-review]
+command = "C:\\Users\\xiaoz\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+args = ["C:\\Users\\xiaoz\\.codex\\mcp-servers\\gemini-review\\server.py"]
+
+[mcp.server.filesystem-harness]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem", "F:\\harness_test"]
+startup_timeout_sec = 30

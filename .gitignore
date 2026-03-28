@@ -1,0 +1,11 @@
+﻿# Local MCP/private config
+mcp/servers.local.toml
+
+# Temporary outputs
+*.log
+*.tmp
+.DS_Store
+
+# Local env
+.env
+.env.*

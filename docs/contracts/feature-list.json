@@ -1,0 +1,14 @@
+[
+  {
+    "id": "bootstrap-workspace-structure",
+    "category": "harness",
+    "description": "Repository exposes a complete long-running harness structure for agent-first development",
+    "steps": [
+      "Read AGENTS.md and docs README",
+      "Verify contracts, artifacts, runbooks, and harness docs directories exist",
+      "Run the structure check script",
+      "Confirm the check passes without missing files"
+    ],
+    "passes": false
+  }
+]
