@@ -5,6 +5,18 @@ mcp/servers.local.toml
 *.log
 *.tmp
 .DS_Store
+/tmp/
+
+# Build/deps
+node_modules/
+dist/
+dist-electron/
+src-tauri/target/
+src-tauri/gen/
+.cargo-target/
+target-local/
+target-local-debug/
+target-tauri-fresh/
 
 # Local env
 .env

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reader Atelier | Harness-built multi-document reader</title>
+    <meta
+      name="description"
+      content="Reader Atelier is a multi-document desktop reader built through harness engineering: contracts, execution plans, verification loops, and dual packaging."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark">RA</span>
+          <span>Reader Atelier</span>
+        </a>
+        <nav class="nav">
+          <a href="#product">Product</a>
+          <a href="#harness">Harness</a>
+          <a href="#delivery">Delivery</a>
+          <a href="https://github.com/LaplaceYoung/-harness_practice-multi-document-reader">GitHub</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Harness-built desktop product</p>
+            <h1>A multi-document reader delivered through harness engineering.</h1>
+            <p class="lede">
+              Reader Atelier opens local documents fast, keeps the reading area in control, and packages the product
+              through explicit contracts, agent plans, and verification gates.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-dark" href="https://github.com/LaplaceYoung/-harness_practice-multi-document-reader">View repository</a>
+              <a class="btn" href="#harness">Read the harness method</a>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="stat-card">
+              <p class="stat-label">Product surface</p>
+              <p class="stat-value">PDF, EPUB, DOCX, XLSX, JSON and more</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Delivery model</p>
+              <p class="stat-value">Electron and Tauri packages from one codebase</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Harness trace</p>
+              <p class="stat-value">AGENTS, contracts, execution plans, progress logs, smoke checks</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="gallery-strip" aria-label="Project visuals">
+          <figure class="gallery-card">
+            <img src="./assets/anthropic-collaboration.png" alt="Collaboration visual" />
+          </figure>
+          <figure class="gallery-card">
+            <img src="./assets/anthropic-assembly.png" alt="Assembly visual" />
+          </figure>
+          <figure class="gallery-card">
+            <img src="./assets/anthropic-complexity.png" alt="Complexity visual" />
+          </figure>
+        </section>
+
+        <section class="section" id="product">
+          <div class="section-head">
+            <p class="eyebrow">Product</p>
+            <h2>Reading stays central.</h2>
+          </div>
+          <div class="grid three-up">
+            <article class="panel-card">
+              <h3>Reader-first layout</h3>
+              <p>
+                The interface keeps chrome restrained so the primary surface is always the document itself, not the
+                control layer around it.
+              </p>
+            </article>
+            <article class="panel-card">
+              <h3>Ebook pagination</h3>
+              <p>
+                Ebook-mode documents shift into left-right page turns, while PDF stays direct-rendered instead of
+                being OCR-flattened.
+              </p>
+            </article>
+            <article class="panel-card">
+              <h3>Broad local support</h3>
+              <p>
+                Office files, structured text, markdown, spreadsheets, images, comics, and multiple ebook containers
+                share one lightweight reading workflow.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="harness">
+          <div class="section-head">
+            <p class="eyebrow">Harness</p>
+            <h2>The product is part of the proof.</h2>
+          </div>
+          <div class="grid two-up">
+            <article class="panel-card panel-card-large">
+              <h3>How harness shapes the build</h3>
+              <p>
+                Work starts from repo-grounded context, then moves through explicit contracts, bounded execution
+                plans, reversible patches, and verification before any completion claim.
+              </p>
+              <ul class="plain-list">
+                <li>`AGENTS.md` defines the operating loop and guardrails.</li>
+                <li>`docs/contracts/` captures feature intent and failure conditions.</li>
+                <li>`docs/exec-plans/` breaks work into bounded chunks.</li>
+                <li>`docs/artifacts/progress-log.md` records evidence, risks, and next steps.</li>
+              </ul>
+            </article>
+            <article class="panel-card">
+              <h3>Why it matters</h3>
+              <p>
+                The same structure that coordinates long-running agent work also makes the product easier to review,
+                test, package, and continue.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="delivery">
+          <div class="section-head">
+            <p class="eyebrow">Delivery</p>
+            <h2>Built, verified, and publishable.</h2>
+          </div>
+          <div class="grid three-up">
+            <article class="panel-card">
+              <h3>Verification loop</h3>
+              <p>`lint`, `test`, `build`, packaged smoke, and harness checks close the loop before release.</p>
+            </article>
+            <article class="panel-card">
+              <h3>Bilingual documentation</h3>
+              <p>English and Chinese READMEs describe both the product and the harness engineering process behind it.</p>
+            </article>
+            <article class="panel-card">
+              <h3>Repository ready</h3>
+              <p>The repo includes Pages publishing, desktop packaging, sample templates, and documented execution history.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+app:
+  name: Reader Atelier
+  mode: template
+ebook:
+  direct_pdf: true

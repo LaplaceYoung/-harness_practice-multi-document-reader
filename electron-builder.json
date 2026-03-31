@@ -1,0 +1,24 @@
+{
+  "appId": "com.harness.multi-document-reader",
+  "productName": "harness-multi-document-reader",
+  "directories": {
+    "output": "dist-electron",
+    "buildResources": "electron"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "asar": true,
+  "win": {
+    "target": ["portable"],
+    "signAndEditExecutable": false
+  },
+  "mac": {
+    "target": ["dmg"]
+  },
+  "linux": {
+    "target": ["AppImage"]
+  }
+}

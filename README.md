@@ -1,85 +1,85 @@
-# Harness Engineering Workspace
+# Reader Atelier
 
-这个仓库已经按 Harness Engineering 的方式完成了最小可用配置，目标是让 Agent 在本地仓库中稳定、可验证、可持续地交付。
+[中文说明](./README.zh-CN.md)
 
-## 1) 定义（Definition）
+Reader Atelier is a multi-document desktop reader built inside a harness-engineering workspace. The product is intentionally used as the proof of the method: the app, the packaging flow, the contracts, the execution plans, and the verification artifacts all live in the same repository.
 
-Harness Engineering 不是“让模型更聪明”，而是“把约束、反馈、验证、回收机制工程化”，让 Agent 在真实软件生命周期里可控地工作。
+## Product
 
-核心判断：
+- Broad local reading support: `pdf`, `doc`, `docx`, `rtf`, `md`, `txt`, `html`, `xhtml`, `xml`
+- Ebook-mode support: `epub`, `mobi`, `azw3`, `fb2`, `cbz`, `cbr`, `xps`, `djvu`, `djv`
+- Structured formats: `json`, `toml`, `yaml`, `yml`, `ini`, `properties`
+- Spreadsheet support: `xlsx`, `xls`, `ods`, `csv`, `tsv`
+- Image support: `png`, `jpg`, `jpeg`, `webp`, `svg`, `gif`
+- Reader-first layout, focus mode, reading scale presets, recent reopen, bookmarks, cross-document search
+- Electron and Tauri packaging from the same codebase
 
-* 瓶颈常常不在模型能力，而在工作流、上下文结构、验证闭环和运行环境。
+## Harness Engineering In This Repo
 
-* 人类角色从“手写代码”为主，转为“定义目标、设计约束、验证结果、维护系统”。
+This project is not just “built with AI assistance”. It is organized as a harness system for long-running agent work:
 
-## 2) 流程（Process）
+- [`AGENTS.md`](./AGENTS.md): operating loop, guardrails, and repo context map
+- [`docs/contracts/`](./docs/contracts/): feature contracts with scope, non-goals, verification, and failure conditions
+- [`docs/exec-plans/`](./docs/exec-plans/): bounded execution plans for each delivery wave
+- [`docs/artifacts/progress-log.md`](./docs/artifacts/progress-log.md): structured progress, evidence, risks, and next steps
+- [`scripts/check-harness-structure.ps1`](./scripts/check-harness-structure.ps1): harness structure validation
 
-采用四段闭环：
+The working loop is explicit:
 
-1. `Context Architecture`：短 `AGENTS.md` 只做目录地图，知识放 `docs/`。
-2. `Structured Execution`：计划 -> 实施 -> 自动验证 -> PR 反馈 -> 合并。
-3. `Observability & Evals`：UI 可读、日志可查、指标可判，失败可复现。
-4. `Entropy Control`：持续文档园艺 + 代码风格回收，防止 AI 漂移。
+1. Read repo-grounded context.
+2. Write or refresh a contract and execution plan.
+3. Implement one bounded feature chunk.
+4. Verify with executable checks before claiming completion.
+5. Record artifacts and risks for the next session.
 
-## 3) 实践（Practice）
+## Stack
 
-已落地内容：
+- Frontend: Vite + TypeScript
+- Desktop packaging: Electron + Tauri
+- Parsing dependencies: `mammoth`, `xlsx`, `jszip`, `yaml`, `smol-toml`, `marked`, `dompurify`
 
-* `AGENTS.md`：会话常驻规则 + 目录索引。
-
-* `ARCHITECTURE.md` / `DESIGN.md` / `PLANS.md`：架构、设计与执行基线。
-
-* `QUALITY_SCORE.md` / `RELIABILITY.md` / `SECURITY.md`：质量、可靠性、安全基线。
-
-* `docs/harness-engineering/definition-process-practice.md`：定义/流程/实践细化。
-
-* `docs/harness-engineering/long-running-agent-guide.zh-CN.md`：中文长时间工作 agent 落地指南。
-
-* `docs/design-docs/`、`docs/product-specs/`、`docs/runbooks/`：知识分层沉淀。
-
-* `docs/contracts/`、`docs/artifacts/`：长时运行任务的契约与交接工件。
-
-* `docs/contracts/feature-list.json`、`docs/artifacts/progress-log.md`：长时运行 agent 的特性进度与会话日志。
-
-* `docs/exec-plans/active|completed|tech-debt-tracker.md`：执行状态与技术债治理。
-
-* `docs/references/`、`docs/generated/`：稳定参考与生成工件。
-
-* `.codex/skills/*`：3 个可复用 Harness 技能模板。
-
-* `mcp/servers.example.toml`：MCP 服务器模板（Playwright/Gemini Review/FileSystem）。
-
-* `mcp/README.md`：MCP 配置边界（模板可提交，本地敏感配置不提交）。
-
-* `.codex/harness.config.toml`：项目建议技能与 MCP 清单。
-
-* `scripts/setup-harness.ps1`：一键把项目 skills + MCP 追加到 `C:\Users\xiaoz\.codex\config.toml`（含备份、幂等）。
-
-* `scripts/check-harness-structure.ps1`：结构完整性自检脚本。
-
-* `scripts/init.example.sh`：初始化代理为后续 coding session 预留的启动模板。
-
-## 4) 使用方式
-
-1. 在仓库根目录运行：
+## Local Development
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\setup-harness.ps1
+npm install
+npm run dev
 ```
 
-1. 重启 Codex 会话。
-2. 以 `AGENTS.md` 为入口开始任务。
-3. 结构自检（可选）：
+## Verification
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\check-harness-structure.ps1
+npm run lint
+npm run test
+npm run build
 ```
 
-## 5) 参考来源
+Desktop packaging:
 
-* OpenAI（2026-02-11）: [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/zh-Hans-CN/index/harness-engineering/)
+```powershell
+npm run build:electron
+npm run build:tauri
+```
 
-* Anthropic（2026-03-24）: [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+Packaged smoke verification:
 
-* 知乎（2026-03-08）: [Harness Engineering 深度解析：AI Agent 时代的工程范式革命](https://zhuanlan.zhihu.com/p/2014014859164026634)
+```powershell
+npm run smoke:packaged:quick
+```
 
+Template preview pack generation:
+
+```powershell
+npm run templates:generate
+```
+
+## Marketing Page
+
+The repository includes a static GitHub Pages landing page in [`site/`](./site). It is intentionally restrained, Claude-inspired, and focuses on one message: this is a real product delivered through harness engineering rather than a one-off prototype.
+
+## Repository Notes
+
+- App source: [`src/`](./src)
+- Electron runtime: [`electron/`](./electron)
+- Tauri runtime: [`src-tauri/`](./src-tauri)
+- Sample templates: [`public/templates/`](./public/templates)
+- Pages workflow: [`.github/workflows/pages.yml`](./.github/workflows/pages.yml)

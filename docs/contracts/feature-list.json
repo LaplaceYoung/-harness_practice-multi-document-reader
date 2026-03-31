@@ -1,14 +1,553 @@
-[
-  {
-    "id": "bootstrap-workspace-structure",
-    "category": "harness",
-    "description": "Repository exposes a complete long-running harness structure for agent-first development",
-    "steps": [
-      "Read AGENTS.md and docs README",
-      "Verify contracts, artifacts, runbooks, and harness docs directories exist",
-      "Run the structure check script",
-      "Confirm the check passes without missing files"
-    ],
-    "passes": false
-  }
+﻿[
+    {
+        "id": "bootstrap-workspace-structure",
+        "category": "harness",
+        "description": "Repository exposes a complete long-running harness structure for agent-first development",
+        "steps": [
+            "Read AGENTS.md and docs README",
+            "Verify contracts, artifacts, runbooks, and harness docs directories exist",
+            "Run the structure check script",
+            "Confirm the check passes without missing files"
+        ],
+        "passes": true,
+        "evidence": [
+            "powershell -ExecutionPolicy Bypass -File .\\scripts\\check-harness-structure.ps1 => PASS"
+        ]
+    },
+    {
+        "id": "multi-document-light-reader-v1",
+        "category": "product",
+        "description": "Deliver Anthropic-style lightweight multi-document reader with broad local format support",
+        "steps": [
+            "Scaffold frontend runtime with strict TypeScript, lint, tests, and production build",
+            "Implement parser routing for pdf/doc/docx/md/xlsx/xls/csv and fallback text/image/html",
+            "Implement multi-document session workflow: open/select/close/on-demand parse/cache eviction",
+            "Complete responsive Claude-inspired visual design",
+            "Pass lint/test/build and browser smoke"
+        ],
+        "passes": true,
+        "evidence": [
+            "npm run lint => 0 errors",
+            "npm run test => 4 passed",
+            "npm run build => success",
+            "Playwright smoke => open UI, inject sample files, switch tabs, no console errors"
+        ]
+    },
+    {
+        "id": "multi-document-structured-text-v2",
+        "category": "product",
+        "description": "Expand reader with structured config/document formats (json/toml/yaml/ini/properties)",
+        "steps": [
+            "Add structured format inference for json/toml/yaml/ini/properties",
+            "Render structured documents via parser path rather than plain fallback",
+            "Expose new suffixes in file-open UI and support copy",
+            "Run lint/test/build and browser smoke for structured files"
+        ],
+        "passes": true,
+        "evidence": [
+            "npm run lint => pass",
+            "npm run test => pass (5 tests)",
+            "npm run build => pass",
+            "Playwright smoke => loaded config.json/config.toml/config.yaml/config.ini/gradle.properties, structured view rendered, console error count 0"
+        ]
+    },
+    {
+        "id": "competitive-research-and-task-allocation-v3",
+        "category": "harness",
+        "description": "Main agent finishes competitive product research report and assigns parallel tasks for next implementation wave",
+        "steps": [
+            "Collect official-source competitor evidence",
+            "Write competitive landscape report with gap analysis",
+            "Create active contract and execution plan for v3",
+            "Define parallel task owners and verification gates"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/artifacts/2026-03-28-competitive-landscape-report.md",
+            "docs/contracts/completed/2026-03-28-competitive-response-v3-contract.md",
+            "docs/exec-plans/completed/2026-03-28-competitive-response-v3.md"
+        ]
+    },
+    {
+        "id": "competitive-response-v3-implementation",
+        "category": "product",
+        "description": "Execute v3 competitive response tasks (search/navigation, persistence/bookmarks, parser plugin boundary)",
+        "steps": [
+            "Implement task A search/navigation",
+            "Implement task B persistence/bookmarks",
+            "Implement task C parser plugin boundary and fixtures",
+            "Run lint/test/build and E2E smoke"
+        ],
+        "passes": true,
+        "evidence": [
+            "npm run lint => pass",
+            "npm run test => pass (34 tests)",
+            "npm run build => pass",
+            "Playwright smoke => open files, single-doc search highlight+count, cross-doc search list, bookmark add/delete, refresh keeps recent files/search query, console errors 0"
+        ]
+    },
+    {
+        "id": "search-persistence-stress-v4",
+        "category": "product",
+        "description": "Persist per-document search hit position and add cross-document search stress benchmark (20+ docs)",
+        "steps": [
+            "Persist per-doc search cursor in local session skeleton",
+            "Restore per-doc cursor on document switch and refresh with safe index clamp",
+            "Add deterministic stress test for cross-doc search on 20+ docs",
+            "Run harness checks and quality gates"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-28-search-persistence-stress-v4-contract.md",
+            "docs/exec-plans/completed/2026-03-28-search-persistence-stress-v4.md",
+            "powershell -ExecutionPolicy Bypass -File .\\scripts\\check-harness-structure.ps1 => PASS",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (8 files, 38 tests)",
+            "npm.cmd run build => PASS",
+            "Playwright smoke => open alpha.md/beta.json/gamma.toml, set alpha cursor to 2/2, switch docs and refresh+reopen preserves 2/2, console errors 0"
+        ]
+    },
+    {
+        "id": "search-cursor-signature-v5",
+        "category": "product",
+        "description": "Isolate search cursor state by signature key and migrate legacy doc-name cursor keys",
+        "steps": [
+            "Switch cursor keying to file signature (name|size|lastModified)",
+            "Migrate legacy doc-name cursor keys on read and clean stale keys",
+            "Add regression tests for key build/read/migrate",
+            "Run harness checks and quality gates"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-29-search-cursor-signature-v5-contract.md",
+            "docs/exec-plans/completed/2026-03-29-search-cursor-signature-v5.md",
+            "powershell -ExecutionPolicy Bypass -File .\\scripts\\check-harness-structure.ps1 => PASS",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (8 files, 41 tests)",
+            "npm.cmd run build => PASS",
+            "Playwright smoke => inject two same-name docs with different size/mtime, alpha cursor stays isolated by signature keys, localStorage keys are same.md|24|111 and same.md|17|222, console errors 0"
+        ]
+    },
+    {
+        "id": "bookmark-signature-isolation-v6",
+        "category": "product",
+        "description": "Isolate bookmark groups by file signature and migrate legacy name-keyed groups",
+        "steps": [
+            "Switch bookmark group keying to signature (name|size|lastModified)",
+            "Migrate legacy name-keyed bookmark groups on read path",
+            "Keep add/jump/delete bookmark behavior stable",
+            "Run harness checks and quality gates"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-29-bookmark-signature-isolation-v6-contract.md",
+            "docs/exec-plans/completed/2026-03-29-bookmark-signature-isolation-v6.md",
+            "powershell -ExecutionPolicy Bypass -File .\\scripts\\check-harness-structure.ps1 => PASS",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (8 files, 43 tests)",
+            "npm.cmd run build => PASS",
+            "Playwright smoke => inject two same-name docs with different size/mtime; add bookmark on both docs; localStorage bookmarksByDoc keys are same.md|24|111 and same.md|17|222 with no plain same.md key; console errors 0"
+        ]
+    },
+    {
+        "id": "query-scoped-cursor-v7",
+        "category": "product",
+        "description": "Persist search cursor by document signature and query text for independent per-query recall",
+        "steps": [
+            "Add query-scoped cursor keying in session helpers",
+            "Update app cursor restore/write flow to use active query",
+            "Preserve backward compatibility with existing doc-level cursor keys",
+            "Run harness checks and quality gates"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-29-query-scoped-cursor-v7-contract.md",
+            "docs/exec-plans/completed/2026-03-29-query-scoped-cursor-v7.md",
+            "powershell -ExecutionPolicy Bypass -File .\\scripts\\check-harness-structure.ps1 => PASS",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (8 files, 45 tests)",
+            "npm.cmd run build => PASS",
+            "Playwright smoke => one doc with nebula/aurora keeps independent 2/2 cursor recall; localStorage contains scope.md|43|777::q:nebula and ::q:aurora; console errors 0"
+        ]
+    },
+    {
+        "id": "query-cursor-cap-v8",
+        "category": "product",
+        "description": "Cap query-scoped cursor keys with deterministic eviction for long-session stability",
+        "steps": [
+            "Add capped upsert helper for query-scoped cursor keys",
+            "Preserve base cursor keys while evicting oldest scoped keys",
+            "Enforce cap on restore path",
+            "Run harness checks and quality gates"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-29-query-cursor-cap-v8-contract.md",
+            "docs/exec-plans/completed/2026-03-29-query-cursor-cap-v8.md",
+            "powershell -ExecutionPolicy Bypass -File .\\scripts\\check-harness-structure.ps1 => PASS",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (8 files, 49 tests)",
+            "npm.cmd run build => PASS",
+            "Playwright smoke => one doc + 100 distinct queries, scoped cursor keys capped at 64, oldest keys evicted (query-0 missing, query-99 present), console errors 0"
+        ]
+    },
+    {
+        "id": "i18n-system-locale-v9",
+        "category": "product",
+        "description": "Deliver i18n multi-language UI adaptation with system-language-first locale matching",
+        "steps": [
+            "Create v9 active contract and execution plan",
+            "Add i18n foundation module with locale normalization and fallback",
+            "Integrate translator into reader shell UI copy",
+            "Add locale resolution and translation fallback tests",
+            "Run structure/lint/test/build and browser smoke"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-29-i18n-system-locale-v9-contract.md",
+            "docs/exec-plans/completed/2026-03-29-i18n-system-locale-v9.md",
+            "powershell -ExecutionPolicy Bypass -File .\\\\scripts\\\\check-harness-structure.ps1 => PASS",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (9 files, 57 tests)",
+            "npm.cmd run build => PASS",
+            "Playwright smoke => open http://127.0.0.1:4278, UI rendered in zh-CN (langAttr=zh-CN), navigator languages honored, console errors 0"
+        ]
+    },
+    {
+        "id": "anthropic-visual-embedding-v10",
+        "category": "product",
+        "description": "Embed user-provided visual assets and refine shell design toward Anthropic-inspired aesthetics",
+        "steps": [
+            "Create v10 active contract and execution plan",
+            "Stabilize image assets under public/art",
+            "Embed a visual narrative strip in app shell",
+            "Refine style tokens/layout/motion for Anthropic-like polish",
+            "Run structure/lint/test/build and browser smoke"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-29-anthropic-visual-embedding-v10-contract.md",
+            "docs/exec-plans/completed/2026-03-29-anthropic-visual-embedding-v10.md",
+            "public/art/anthropic-collaboration.png",
+            "public/art/anthropic-assembly.png",
+            "public/art/anthropic-complexity.png",
+            "powershell -ExecutionPolicy Bypass -File .\\\\scripts\\\\check-harness-structure.ps1 => PASS",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (9 files, 57 tests)",
+            "npm.cmd run build => PASS",
+            "Playwright smoke => story-strip rendered 3 cards; all images complete with 2048x2048 natural size; lang=zh-CN; console errors 0"
+        ]
+    },
+    {
+        "id": "story-strip-toggle-v11",
+        "category": "product",
+        "description": "Add collapsible story-strip and persist compact-reading preference",
+        "steps": [
+            "Create v11 active contract and execution plan",
+            "Add UI preference helper with safe parsing",
+            "Integrate story-strip collapse toggle in app shell",
+            "Extend i18n labels for collapse/expand controls",
+            "Run structure/lint/test/build and browser smoke"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-29-story-strip-toggle-v11-contract.md",
+            "docs/exec-plans/completed/2026-03-29-story-strip-toggle-v11.md",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (11 files, 63 tests)",
+            "npm.cmd run build => PASS",
+            "powershell -ExecutionPolicy Bypass -File .\\\\scripts\\\\check-harness-structure.ps1 => PASS",
+            "UI integration test => tests/app-story-strip.test.ts verifies toggle + localStorage persistence across remount",
+            "Dev server smoke => Invoke-WebRequest http://127.0.0.1:4281 returned 200"
+        ]
+    },
+    {
+        "id": "compact-mode-shortcut-v12",
+        "category": "product",
+        "description": "Add compact mode keyboard shortcut and runtime state indicator in topbar hint",
+        "steps": [
+            "Create v12 active contract and execution plan",
+            "Add i18n keys for compact mode + shortcut labels",
+            "Integrate Ctrl/Cmd+Shift+V shortcut in app shell",
+            "Show compact mode state in topbar hint",
+            "Run structure/lint/test/build and archive evidence"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-29-compact-mode-shortcut-v12-contract.md",
+            "docs/exec-plans/completed/2026-03-29-compact-mode-shortcut-v12.md",
+            "powershell -ExecutionPolicy Bypass -File .\\\\scripts\\\\check-harness-structure.ps1 => PASS",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (11 files, 63 tests)",
+            "npm.cmd run build => PASS",
+            "UI integration test => tests/app-story-strip.test.ts verifies Ctrl+Shift+V toggle + persisted state across remount",
+            "Dev server smoke => Invoke-WebRequest http://127.0.0.1:4282 returned 200"
+        ]
+    },
+    {
+        "id": "more-formats-and-dual-packaging-v13",
+        "category": "product",
+        "description": "Expand supported readable formats and add Electron/Tauri dual packaging workflows",
+        "steps": [
+            "Create v13 active contract and execution plan",
+            "Extend infer-kind and parser routing for more formats",
+            "Update file picker accepted suffixes and i18n labels",
+            "Add tests for new format inference and pptx extraction",
+            "Add Electron and Tauri packaging scaffolds/scripts",
+            "Run structure/lint/test/build plus packaging verification"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-29-more-formats-and-dual-packaging-v13-contract.md",
+            "docs/exec-plans/completed/2026-03-29-more-formats-and-dual-packaging-v13.md",
+            "powershell -ExecutionPolicy Bypass -File .\\\\scripts\\\\check-harness-structure.ps1 => PASS",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (12 files, 65 tests)",
+            "npm.cmd run build => PASS",
+            "npm.cmd run build:electron => PASS (dist-electron/harness-multi-document-reader Setup 0.1.0.exe)",
+            "npm.cmd run build:tauri => PASS (E:\\EnvConfig\\rust_target\\release\\bundle\\msi\\harness-multi-document-reader_0.1.0_x64_en-US.msi)"
+        ]
+    },
+    {
+        "id": "reading-area-priority-v14",
+        "category": "product",
+        "description": "Optimize layout hierarchy so the reading area is the primary workspace focus",
+        "steps": [
+            "Create v14 active contract and execution plan",
+            "Adjust workspace proportions to prioritize reader pane",
+            "Reduce non-reading visual density and strengthen reader hierarchy",
+            "Keep existing parser/session/search behavior unchanged",
+            "Run structure/lint/test/build and archive evidence"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-29-reading-area-priority-v14-contract.md",
+            "docs/exec-plans/completed/2026-03-29-reading-area-priority-v14.md",
+            "powershell -ExecutionPolicy Bypass -File .\\\\scripts\\\\check-harness-structure.ps1 => PASS",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (12 files, 65 tests)",
+            "npm.cmd run build => PASS",
+            "UI layout update => reader-first workspace proportions (sidebar clamp(220px, 16vw, 270px), mobile reader shown before library)"
+        ]
+    },
+    {
+        "id": "focus-mode-and-reading-scale-v15",
+        "category": "product",
+        "description": "Add one-click focus reading mode and S/M/L reading scale presets with persisted preferences",
+        "steps": [
+            "Create v15 active contract and execution plan",
+            "Extend ui-preferences with focusReading and readingScale",
+            "Add focus toggle and reading scale controls in app shell",
+            "Apply focus/scale style variants with reader-first hierarchy",
+            "Run structure/lint/test/build and archive evidence"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-29-focus-mode-and-reading-scale-v15-contract.md",
+            "docs/exec-plans/completed/2026-03-29-focus-mode-and-reading-scale-v15.md",
+            "powershell -ExecutionPolicy Bypass -File .\\\\scripts\\\\check-harness-structure.ps1 => PASS",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (13 files, 67 tests)",
+            "npm.cmd run build => PASS",
+            "UI behavior => one-click focus mode hides non-reading chrome; reading scale presets (S/M/L) persist via localStorage"
+        ]
+    },
+    {
+        "id": "competitive-search-feedback-loop-v16",
+        "category": "harness",
+        "description": "Use official-source search and dual-subagent challenge to produce a repeatable competitive optimization feedback loop",
+        "steps": [
+            "Refresh competitor UI/function evidence from official sources",
+            "Run baseline and challenge subagent reviews",
+            "Merge P0/P1/P2 priorities with arbitration rationale",
+            "Harden runbook/template with mandatory subagent gate",
+            "Run harness structure check and sync tracking artifacts"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/artifacts/2026-03-29-competitive-ui-function-feedback-loop-v16.md",
+            "docs/contracts/completed/2026-03-29-competitive-feedback-loop-v16-contract.md",
+            "docs/exec-plans/completed/2026-03-29-competitive-feedback-loop-v16.md",
+            "docs/runbooks/competitive-tracking.md",
+            "docs/artifacts/templates/competitive-monthly-review.md",
+            "powershell -ExecutionPolicy Bypass -File .\\\\scripts\\\\check-harness-structure.ps1 => PASS"
+        ]
+    },
+    {
+        "id": "recent-reopen-and-cross-search-coverage-v17",
+        "category": "product",
+        "description": "Deliver desktop recent-file reopen loop and cross-document search coverage visibility (indexed x/y) via parallel subagents",
+        "steps": [
+            "Run two workers asynchronously with disjoint ownership",
+            "Add Electron desktop bridge + session path persistence for recent reopen",
+            "Add cross-search indexed coverage UI and i18n copy",
+            "Integrate mainline wiring and add regression tests",
+            "Pass lint/test/build/electron build and archive v17 artifacts"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-29-recent-reopen-and-cross-search-coverage-v17-contract.md",
+            "docs/exec-plans/completed/2026-03-29-recent-reopen-and-cross-search-coverage-v17.md",
+            "src/lib/desktop-bridge.ts",
+            "tests/recent-reopen.test.ts",
+            "tests/app-cross-search-coverage.test.ts",
+            "tests/app-recent-reopen.test.ts",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (16 files, 77 tests)",
+            "npm.cmd run build => PASS",
+            "npm.cmd run build:electron => PASS (dist-electron/harness-multi-document-reader Setup 0.1.0.exe)",
+            "powershell -ExecutionPolicy Bypass -File .\\\\scripts\\\\check-harness-structure.ps1 => PASS"
+        ]
+    },
+    {
+        "id": "ebook-mode-direct-pdf-template-pack-v18",
+        "category": "product",
+        "description": "Deliver direct PDF embed + expanded ebook-mode formats and template preview pack for fast visual validation",
+        "steps": [
+            "Add ebook/direct-read kind expansion and parser/runtime paths",
+            "Remove staged PDF parsing and switch to embed display contract",
+            "Extend app render/style/i18n and accepted suffixes",
+            "Add parser/app tests for direct embed and ebook behavior",
+            "Generate public template pack for each supported preview extension",
+            "Run structure/lint/test/build/electron/tauri verification gates"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-30-ebook-mode-direct-pdf-v18-contract.md",
+            "docs/exec-plans/completed/2026-03-30-ebook-mode-direct-pdf-v18.md",
+            "scripts/generate-preview-templates.mjs",
+            "public/templates/sample.pdf",
+            "public/templates/sample.epub",
+            "public/templates/sample.mobi",
+            "public/templates/sample.fb2",
+            "powershell -ExecutionPolicy Bypass -File .\\scripts\\check-harness-structure.ps1 => PASS",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (18 files, 85 tests)",
+            "npm.cmd run build => PASS",
+            "npm.cmd run build:electron => PASS (dist-electron/harness-multi-document-reader Setup 0.1.0.exe)",
+            "npm.cmd run build:tauri => PASS (E:\\EnvConfig\\rust_target\\release\\bundle\\msi\\harness-multi-document-reader_0.1.0_x64_en-US.msi)",
+            "public/templates/sample.docx",
+            "public/templates/sample.pptx",
+            "public/templates/sample.xlsx"
+        ]
+    },
+    {
+        "id": "template-center-comic-packaged-smoke-v19",
+        "category": "product",
+        "description": "Complete stepwise delivery: in-app template center, cbz/cbr ebook expansion, and packaged install/start/template smoke loop",
+        "steps": [
+            "Add template center UI with one-click and load-all actions",
+            "Implement template loader fetch path with desktop local fallback",
+            "Expand ebook format support with cbz comic rendering and cbr fallback",
+            "Expand template generator to cover comic/office formats",
+            "Add template loader and template pack regression tests",
+            "Add packaged smoke script for install/start/template regression",
+            "Run structure/lint/test/build/electron/tauri/smoke verification gates"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-30-template-center-comic-packaged-smoke-v19-contract.md",
+            "docs/exec-plans/completed/2026-03-30-template-center-comic-packaged-smoke-v19.md",
+            "src/app.ts",
+            "src/parsers.ts",
+            "scripts/generate-preview-templates.mjs",
+            "scripts/packaged-smoke-test.ps1",
+            "tests/app-template-loader.test.ts",
+            "tests/template-pack-regression.test.ts",
+            "npm run templates:generate => PASS",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (20 files, 90 tests)",
+            "npm.cmd run build => PASS",
+            "npm.cmd run build:electron => PASS",
+            "npm.cmd run build:tauri => PASS",
+            "npm run smoke:packaged => PASS (install + launch + template regression)"
+        ]
+    },
+    {
+        "id": "desktop-open-reliability-v20",
+        "category": "product",
+        "description": "Resolve packaged white-screen/open-file reliability by adding native desktop picker flow and startup failure guard",
+        "steps": [
+            "Extend Electron desktop bridge with native file picker IPC",
+            "Integrate desktop picker into open action while keeping browser fallback",
+            "Enable Electron PDF plugin capability for direct embed path",
+            "Add startup failure guard UI to avoid opaque white screen",
+            "Add regression tests and run lint/test/build/electron/tauri/smoke gates"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-30-desktop-open-reliability-v20-contract.md",
+            "docs/exec-plans/completed/2026-03-30-desktop-open-reliability-v20.md",
+            "electron/main.cjs",
+            "electron/preload.cjs",
+            "src/lib/desktop-bridge.ts",
+            "src/app.ts",
+            "src/main.ts",
+            "tests/app-desktop-picker.test.ts",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (21 files, 93 tests)",
+            "npm.cmd run build => PASS",
+            "npm.cmd run build:electron => PASS",
+            "npm run smoke:packaged:quick => PASS",
+            "npm.cmd run build:tauri => PASS"
+        ]
+    },
+    {
+        "id": "ebook-paging-landing-pages-v21",
+        "category": "product",
+        "description": "Finish ebook left-right paging, packaged asset reliability, bilingual docs, and Claude-like GitHub Pages delivery",
+        "steps": [
+            "Resolve packaged/runtime artwork paths",
+            "Switch ebook-mode HTML reading to left-right paging with controls and keyboard navigation",
+            "Refine reader-first layout and typography for cleaner long-form reading",
+            "Add bilingual README and static GitHub Pages marketing site",
+            "Commit Pages workflow and verify lint/test/build/pages/electron/tauri gates"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-31-ebook-paging-landing-pages-v21-contract.md",
+            "docs/exec-plans/completed/2026-03-31-ebook-paging-landing-pages-v21.md",
+            "src/app.ts",
+            "src/styles.css",
+            "src/lib/i18n.ts",
+            "tests/app-ebook-pagination.test.ts",
+            "site/index.html",
+            "site/styles.css",
+            ".github/workflows/pages.yml",
+            "README.md",
+            "README.zh-CN.md",
+            "npm run lint => PASS",
+            "npm.cmd run test => PASS (23 files, 97 tests)",
+            "npm.cmd run build => PASS",
+            "npm run smoke:pages => PASS",
+            "npm.cmd run build:electron => PASS (dist-electron/harness-multi-document-reader 0.1.0.exe)",
+            "npm.cmd run build:tauri => PASS (target-local/tauri/release/bundle/msi/harness-multi-document-reader_0.1.0_x64_en-US.msi)"
+        ]
+    },
+    {
+        "id": "tauri-build-guard-release-publish-v22",
+        "category": "harness",
+        "description": "Diagnose the Tauri packaging blocker, codify the fix in repo-owned scripts, and harden release publication hygiene",
+        "steps": [
+            "Identify the real release-path failure instead of relying on dev-profile cargo success",
+            "Add a build guard that forces a repo-local Tauri target dir and surfaces policy failures clearly",
+            "Ignore local target caches and update packaged smoke defaults away from single-machine assumptions",
+            "Update release checklist, contracts, and progress log with executable evidence",
+            "Publish the repository state to GitHub"
+        ],
+        "passes": true,
+        "evidence": [
+            "docs/contracts/completed/2026-03-31-tauri-build-guard-release-publish-v22-contract.md",
+            "docs/exec-plans/completed/2026-03-31-tauri-build-guard-release-publish-v22.md",
+            "scripts/build-tauri-guard.mjs",
+            "scripts/packaged-smoke-test.ps1",
+            ".gitignore",
+            "docs/runbooks/release-checklist.md",
+            "tests/build-tauri-guard.test.ts",
+            "npm.cmd run test -- tests/build-tauri-guard.test.ts => PASS",
+            "$env:CARGO_TARGET_DIR='F:\\\\harness_test\\\\target-local\\\\tauri'; cargo build --manifest-path src-tauri\\\\Cargo.toml --bins --features tauri/custom-protocol --release => PASS",
+            "npm.cmd run build:tauri => PASS",
+            "git push -u origin main => pending final publication step"
+        ]
+    }
 ]

@@ -1,0 +1,9 @@
+{
+  "app": "Reader Atelier",
+  "mode": "template",
+  "features": [
+    "pdf",
+    "ebook",
+    "structured"
+  ]
+}

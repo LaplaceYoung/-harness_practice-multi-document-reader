@@ -1,0 +1,4 @@
+title = "Reader Atelier"
+[ebook]
+mode = "enabled"
+direct_pdf = true
