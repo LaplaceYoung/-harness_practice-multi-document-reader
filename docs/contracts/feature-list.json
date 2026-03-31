@@ -521,7 +521,9 @@
             "npm.cmd run build => PASS",
             "npm run smoke:pages => PASS",
             "npm.cmd run build:electron => PASS (dist-electron/harness-multi-document-reader 0.1.0.exe)",
-            "npm.cmd run build:tauri => PASS (target-local/tauri/release/bundle/msi/harness-multi-document-reader_0.1.0_x64_en-US.msi)"
+            "npm.cmd run build:tauri => PASS (target-local/tauri/release/bundle/msi/harness-multi-document-reader_0.1.0_x64_en-US.msi)",
+            "git push -u origin main => PASS",
+            "https://laplaceyoung.github.io/-harness_practice-multi-document-reader/ => 200"
         ]
     },
     {
@@ -547,7 +549,9 @@
             "npm.cmd run test -- tests/build-tauri-guard.test.ts => PASS",
             "$env:CARGO_TARGET_DIR='F:\\\\harness_test\\\\target-local\\\\tauri'; cargo build --manifest-path src-tauri\\\\Cargo.toml --bins --features tauri/custom-protocol --release => PASS",
             "npm.cmd run build:tauri => PASS",
-            "git push -u origin main => pending final publication step"
+            "git push -u origin main => PASS",
+            "gh run list --workflow pages.yml --limit 5 => PASS (Deploy GitHub Pages success)",
+            "Invoke-WebRequest https://laplaceyoung.github.io/-harness_practice-multi-document-reader/ => 200"
         ]
     }
 ]

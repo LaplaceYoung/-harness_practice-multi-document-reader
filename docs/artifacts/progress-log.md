@@ -840,12 +840,11 @@
 
 ### Next
 
-- Push the repository to the requested GitHub remote and verify the Pages deploy run remotely.
 - Add a screenshot-based packaged smoke to validate first render after install.
 
 ### Risks
 
-- GitHub Pages success still depends on the post-push Actions run.
+- Landing page is intentionally static and restrained; future marketing changes should preserve the non-gradient Claude-like direction.
 
 ## 2026-03-31 | Main Agent (v22 Tauri Build Guard + Release Hygiene)
 
@@ -864,6 +863,10 @@
   - updated [`scripts/packaged-smoke-test.ps1`](/F:/harness_test/scripts/packaged-smoke-test.ps1) to prefer repo-local Tauri artifacts
   - updated [`docs/runbooks/release-checklist.md`](/F:/harness_test/docs/runbooks/release-checklist.md) with GitHub/Pages and Tauri packaging checks
 - Fixed a jsdom-only ebook pagination regression by syncing the viewport in [`tests/app-ebook-pagination.test.ts`](/F:/harness_test/tests/app-ebook-pagination.test.ts) after mocked layout metrics are injected.
+- Published the repository to GitHub and verified remote delivery:
+  - `git push -u origin main` completed successfully
+  - GitHub Actions workflow `Deploy GitHub Pages` completed successfully
+  - public URL [`https://laplaceyoung.github.io/-harness_practice-multi-document-reader/`](https://laplaceyoung.github.io/-harness_practice-multi-document-reader/) returned `200`
 
 ### Verified
 
@@ -874,8 +877,7 @@
 
 ### Next
 
-- Push the release-ready repo to GitHub.
-- Verify the remote Pages job publishes successfully.
+- Add screenshot-based packaged startup checks if first-render regressions need stronger coverage.
 
 ### Risks
 
